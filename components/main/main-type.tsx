@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Heart } from "lucide-react";
 import { API_CATALOG, API_CATEGORIES } from "@/lib/catalog";
@@ -28,10 +29,13 @@ export default function MainType() {
               API_CATEGORIES.find((item) => item.slug === api.category)?.name ??
               api.category;
 
-            return (
+            const card = (
               <article
-                key={api.slug}
-                className="rounded-xl border bg-card p-5"
+                className={cn(
+                  "h-full rounded-xl border bg-card p-5",
+                  api.slug === "marathon" &&
+                    "transition-all hover:-translate-y-0.5 hover:border-emerald-500/40 hover:shadow-md",
+                )}
               >
                 <div className="flex items-start justify-between gap-4">
                   <span
@@ -65,6 +69,19 @@ export default function MainType() {
                   {api.description}
                 </p>
               </article>
+            );
+
+            return api.slug === "marathon" ? (
+              <Link
+                key={api.slug}
+                href="/apis/marathon"
+                aria-label="마라톤 API 자세히 보기"
+                className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500/50"
+              >
+                {card}
+              </Link>
+            ) : (
+              <div key={api.slug}>{card}</div>
             );
           })}
         </div>

@@ -5,6 +5,7 @@ export const APP_COPYRIGHT = "© 2026 webstoryboy. All rights reserved.";
 export const APP_SITE_URL = "https://apizoa.com";
 export const APP_CONTACT_EMAIL = "webstoryboy@naver.com";
 export const APP_GITHUB_URL = "";
+export const APP_GOOGLE_ANALYTICS_ID = "G-GPCD55GCMC";
 
 export const APP_DESCRIPTION =
   "마라톤, 축제, 행사, 폰트, 칼로리 등 다양한 분야의 데이터를 API 형태로 제공하는 데이터 API 플랫폼입니다. 직접 구축한 API와 검증된 오픈 API를 한곳에서 쉽고 빠르게 사용할 수 있습니다.";

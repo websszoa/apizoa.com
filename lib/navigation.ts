@@ -52,7 +52,6 @@ export const SHEET_NAVIGATION: MenuItem[][] = [
 // 로그인 회원 메뉴
 export const MEMBER_NAVIGATION: MenuItem[] = [
   { icon: UserRound, label: "마이페이지", href: "/mypage" },
-  { icon: FilePlus2, label: "등록", href: "/api-register" },
   { icon: ShieldCheck, label: "관리자", href: "/admin" },
 ];
 

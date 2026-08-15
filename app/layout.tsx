@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { GoogleAnalytics } from "@next/third-parties/google";
 import { cn } from "@/lib/utils";
 import { Toaster } from "@/components/ui/sonner";
 
 import {
   APP_CONTACT_EMAIL,
   APP_DESCRIPTION,
+  APP_GOOGLE_ANALYTICS_ID,
   APP_KEYWORDS,
   APP_NAME,
   APP_SHORT_DESCRIPTION,
@@ -169,6 +171,9 @@ export default function RootLayout({
             },
           }}
         />
+        {process.env.NODE_ENV === "production" && (
+          <GoogleAnalytics gaId={APP_GOOGLE_ANALYTICS_ID} />
+        )}
       </body>
     </html>
   );

@@ -18,6 +18,7 @@ import { createClient } from "@/lib/supabase/server";
 export const metadata: Metadata = {
   title: "마이페이지",
   description: "APIZOA 회원 정보와 문의 내역을 확인합니다.",
+  robots: { index: false, follow: false },
 };
 
 export default async function MyPage() {
@@ -60,7 +61,7 @@ export default async function MyPage() {
   const progressCount = inquiryCount - resolvedCount;
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
+    <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
       <div className="flex items-center gap-3">
         <span className="flex size-11 items-center justify-center rounded-xl bg-emerald-500/10 text-emerald-600">
           <UserRound aria-hidden="true" className="size-5" />

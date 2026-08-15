@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { APP_SITE_URL } from "@/lib/constants";
 import { createClient } from "@/lib/supabase/client";
 
 interface AuthButtonGoogleProps {
@@ -19,7 +20,11 @@ export default function AuthButtonGoogle({ disabled }: AuthButtonGoogleProps) {
     setErrorMessage(null);
 
     const supabase = createClient();
-    const redirectTo = new URL("/auth/callback/google", window.location.origin);
+    const authOrigin =
+      process.env.NODE_ENV === "production"
+        ? APP_SITE_URL
+        : window.location.origin;
+    const redirectTo = new URL("/auth/callback/google", authOrigin);
     redirectTo.searchParams.set(
       "next",
       `${window.location.pathname}${window.location.search}`,

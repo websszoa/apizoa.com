@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "마라톤 API 문서",
   description: "마라톤 API의 엔드포인트와 응답 필드를 확인하세요.",
+  alternates: { canonical: "/apis/marathon/docs" },
 };
 
 const queryParameters = [

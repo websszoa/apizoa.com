@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: "마라톤 API",
   description:
     "국내 마라톤 대회 일정, 코스, 접수 상태와 장소 정보를 제공하는 API입니다.",
+  alternates: { canonical: "/apis/marathon" },
 };
 const frequentlyAskedQuestions = [
   {

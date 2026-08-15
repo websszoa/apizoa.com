@@ -1,8 +1,13 @@
+import type { Metadata } from "next";
 import { ShieldCheck } from "lucide-react";
 import { redirect } from "next/navigation";
 
 import AdminNav from "@/components/admin/admin-nav";
 import { createClient } from "@/lib/supabase/server";
+
+export const metadata: Metadata = {
+  robots: { index: false, follow: false },
+};
 
 export default async function AdminLayout({
   children,

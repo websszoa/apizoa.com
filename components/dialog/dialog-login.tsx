@@ -41,7 +41,7 @@ export default function DialogLogin({
         <DialogHeader>
           <div className="flex flex-col items-center gap-3">
             <div className="flex items-center justify-center">
-              <div className="flex items-center gap-2 font-paperlogy text-xl font-black uppercase text-brand">
+              <div className="flex items-center gap-2 font-cafe24 text-xl font-black uppercase text-brand">
                 <TentTree aria-hidden="true" className="size-8" />
                 {APP_NAME}
               </div>

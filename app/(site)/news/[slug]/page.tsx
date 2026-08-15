@@ -12,6 +12,7 @@ import {
   NEWS_ITEMS,
   NEWS_TYPES,
 } from "@/lib/news";
+import { APP_NAME, APP_SITE_URL } from "@/lib/constants";
 
 type NewsDetailPageProps = {
   params: Promise<{ slug: string }>;
@@ -33,6 +34,19 @@ export async function generateMetadata({
     title: item.title,
     description: item.description,
     alternates: { canonical: `/news/${item.slug}` },
+    openGraph: {
+      type: "article",
+      url: `/news/${item.slug}`,
+      title: item.title,
+      description: item.description,
+      siteName: APP_NAME,
+      publishedTime: `${item.date}T00:00:00+09:00`,
+    },
+    twitter: {
+      card: "summary",
+      title: item.title,
+      description: item.description,
+    },
   };
 }
 
@@ -46,9 +60,33 @@ export default async function NewsDetailPage({ params }: NewsDetailPageProps) {
   const categoryItems = NEWS_ITEMS.filter((news) => news.type === item.type);
   const tableOfContents = await getNewsTableOfContents(item.type, item.slug);
   const Content = item.Content;
+  const articleStructuredData = {
+    "@context": "https://schema.org",
+    "@type": item.type === "blog" ? "BlogPosting" : "Article",
+    headline: item.title,
+    description: item.description,
+    datePublished: item.date,
+    dateModified: item.date,
+    mainEntityOfPage: `${APP_SITE_URL}/news/${item.slug}`,
+    author: { "@type": "Organization", name: APP_NAME },
+    publisher: {
+      "@type": "Organization",
+      name: APP_NAME,
+      logo: {
+        "@type": "ImageObject",
+        url: `${APP_SITE_URL}/icons/icon512.png`,
+      },
+    },
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(articleStructuredData).replace(/</g, "\\u003c"),
+        }}
+      />
       <PageTitle
         badge={NEWS_CONTENT.badge}
         title={NEWS_CONTENT.heroTitle}
