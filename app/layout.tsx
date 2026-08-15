@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { cn } from "@/lib/utils";
+import { Toaster } from "@/components/ui/sonner";
 
 import {
   APP_CONTACT_EMAIL,
@@ -158,6 +159,16 @@ export default function RootLayout({
           }}
         />
         {children}
+        <Toaster
+          richColors
+          position="top-center"
+          toastOptions={{
+            classNames: {
+              title: "font-anyvid",
+              description: "font-anyvid",
+            },
+          }}
+        />
       </body>
     </html>
   );

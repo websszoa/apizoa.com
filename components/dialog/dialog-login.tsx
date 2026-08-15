@@ -2,6 +2,7 @@
 
 import { APP_NAME } from "@/lib/constants";
 import { TentTree } from "lucide-react";
+import AuthButtonGoogle from "@/components/auth/auth-button-google";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import {
@@ -72,7 +73,9 @@ export default function DialogLogin({
           </DialogDescription>
         </DialogHeader>
 
-        <div className="space-y-2"></div>
+        <div className="space-y-2">
+          <AuthButtonGoogle />
+        </div>
       </DialogContent>
     </Dialog>
   );

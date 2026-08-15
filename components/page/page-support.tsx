@@ -33,7 +33,11 @@ export default function PageSupport({ currentType }: PageSupportProps) {
         title={`APIZOA ${support.label}`}
         description={SUPPORT_CONTENT.sectionDescription}
       />
-      <PageSupportContent key={currentType} title={support.title} />
+      <PageSupportContent
+        key={currentType}
+        title={support.title}
+        type={currentType}
+      />
     </>
   );
 }

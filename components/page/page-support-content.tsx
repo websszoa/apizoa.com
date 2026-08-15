@@ -4,6 +4,8 @@ import Link from "next/link";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Send, Smile, Trophy } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
+import { toast } from "sonner";
+import { submitSupportInquiry } from "@/app/(site)/support/actions";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -14,18 +16,24 @@ import {
   SUPPORT_FORM_SCHEMA,
   SUPPORT_GUIDE,
   type SupportFormValues,
+  type SupportType,
 } from "@/lib/support";
 
 type PageSupportContentProps = {
   title: string;
+  type: SupportType;
 };
 
-export default function PageSupportContent({ title }: PageSupportContentProps) {
+export default function PageSupportContent({
+  title,
+  type,
+}: PageSupportContentProps) {
   const {
     control,
     formState: { errors, isSubmitting },
     handleSubmit,
     register,
+    reset,
   } = useForm<SupportFormValues>({
     resolver: zodResolver(SUPPORT_FORM_SCHEMA),
     defaultValues: {
@@ -37,8 +45,16 @@ export default function PageSupportContent({ title }: PageSupportContentProps) {
     },
   });
 
-  async function submitSupportForm() {
-    // 문의 전송 API가 연결되면 이곳에서 제출합니다.
+  async function submitSupportForm(values: SupportFormValues) {
+    const result = await submitSupportInquiry(type, values);
+
+    if (!result.success) {
+      toast.error(result.message);
+      return;
+    }
+
+    reset();
+    toast.success("문의가 접수되었습니다.");
   }
 
   return (

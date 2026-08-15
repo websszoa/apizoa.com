@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronRight } from "lucide-react";
+import type { User } from "@supabase/supabase-js";
 import DialogLogin from "@/components/dialog/dialog-login";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -18,12 +19,57 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { APP_NAME } from "@/lib/constants";
-import { HEADER_MENU, SHEET_NAVIGATION } from "@/lib/navigation";
+import {
+  HEADER_MENU,
+  MEMBER_NAVIGATION,
+  SHEET_NAVIGATION,
+} from "@/lib/navigation";
+import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
 export default function PageHeader() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const supabase = createClient();
+
+    void supabase.auth.getUser().then(({ data }) => {
+      setUser(data.user);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUser(session?.user ?? null);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const avatarUrl =
+    typeof user?.user_metadata.avatar_url === "string"
+      ? user.user_metadata.avatar_url
+      : typeof user?.user_metadata.picture === "string"
+        ? user.user_metadata.picture
+        : null;
+  const displayName =
+    typeof user?.user_metadata.full_name === "string"
+      ? user.user_metadata.full_name
+      : typeof user?.user_metadata.name === "string"
+        ? user.user_metadata.name
+        : APP_NAME;
+  const sheetNavigation = user
+    ? [...SHEET_NAVIGATION, MEMBER_NAVIGATION]
+    : SHEET_NAVIGATION;
+
+  async function handleLogout() {
+    const supabase = createClient();
+    await supabase.auth.signOut();
+    setUser(null);
+    setIsOpen(false);
+  }
 
   return (
     <header
@@ -61,18 +107,45 @@ export default function PageHeader() {
                 type="button"
                 aria-expanded={isOpen}
                 aria-haspopup="dialog"
-                className="ml-auto bg-emerald-600 px-4 text-white hover:bg-emerald-700 sm:h-10 sm:px-5"
+                aria-label={user ? `${displayName} 메뉴 열기` : undefined}
+                className={cn(
+                  "ml-auto",
+                  user
+                    ? "size-10 overflow-hidden rounded-full border border-emerald-600/20 bg-emerald-500/10 p-0 hover:bg-emerald-500/20"
+                    : "bg-emerald-600 px-4 text-white hover:bg-emerald-700 sm:h-10 sm:px-5",
+                )}
               />
             }
           >
-            시작하기
+            {user ? (
+              <Avatar className="size-full">
+                <AvatarImage src={avatarUrl ?? undefined} alt="" />
+                <AvatarFallback className="bg-emerald-500/10 font-paperlogy text-emerald-700">
+                  {displayName.charAt(0)}
+                </AvatarFallback>
+              </Avatar>
+            ) : (
+              "시작하기"
+            )}
           </SheetTrigger>
 
           <SheetContent>
             <SheetHeader className="relative z-20 border-b border-brand/10 bg-popover">
               <SheetTitle className="flex items-center gap-2 text-xl font-semibold uppercase text-brand">
                 <span>{APP_NAME}</span>
-                <DialogLogin compact />
+                {user ? (
+                  <Button
+                    type="button"
+                    variant="destructive"
+                    size="sm"
+                    onClick={handleLogout}
+                    className="mt-1 h-6 rounded-full px-2.5 font-paperlogy text-xs font-normal normal-case"
+                  >
+                    로그아웃
+                  </Button>
+                ) : (
+                  <DialogLogin compact />
+                )}
               </SheetTitle>
               <SheetDescription className="sr-only">
                 메뉴와 서비스 정보를 확인할 수 있습니다.
@@ -104,7 +177,7 @@ export default function PageHeader() {
 
             <ScrollArea className="relative z-0 -mt-2 mb-12 h-[calc(100vh-400px)] flex-1">
               <nav aria-label="사이드 메뉴" className="mt-1 space-y-1">
-                {SHEET_NAVIGATION.map((group, groupIndex) => (
+                {sheetNavigation.map((group, groupIndex) => (
                   <div key={groupIndex}>
                     {groupIndex > 0 && <Separator className="my-3" />}
                     {group.map((item) => {

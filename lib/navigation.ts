@@ -1,4 +1,5 @@
 import {
+  FilePlus2,
   Gavel,
   LifeBuoy,
   Newspaper,
@@ -46,10 +47,13 @@ export const SHEET_NAVIGATION: MenuItem[][] = [
     },
     { icon: Gavel, label: "운영 정책", href: "/policy" },
   ],
-  [
-    { icon: UserRound, label: "마이페이지", href: "/mypage" },
-    { icon: ShieldCheck, label: "관리자", href: "/admin" },
-  ],
+];
+
+// 로그인 회원 메뉴
+export const MEMBER_NAVIGATION: MenuItem[] = [
+  { icon: UserRound, label: "마이페이지", href: "/mypage" },
+  { icon: FilePlus2, label: "등록", href: "/api-register" },
+  { icon: ShieldCheck, label: "관리자", href: "/admin" },
 ];
 
 // 푸터 메뉴
