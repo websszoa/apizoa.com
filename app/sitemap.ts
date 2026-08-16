@@ -5,6 +5,7 @@ import { NEWS_ITEMS } from "@/lib/news";
 
 const PUBLIC_ROUTES = [
   { path: "", changeFrequency: "weekly", priority: 1 },
+  { path: "/about", changeFrequency: "monthly", priority: 0.7 },
   { path: "/api-search", changeFrequency: "weekly", priority: 0.9 },
   { path: "/apis/marathon", changeFrequency: "weekly", priority: 0.9 },
   { path: "/apis/marathon/data", changeFrequency: "weekly", priority: 0.8 },

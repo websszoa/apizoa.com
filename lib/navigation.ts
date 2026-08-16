@@ -59,7 +59,10 @@ export const MEMBER_NAVIGATION: MenuItem[] = [
 export const FOOTER_NAVIGATION: NavigationSection[] = [
   {
     title: "서비스",
-    links: [{ label: "검색", href: "/api-search" }],
+    links: [
+      { label: "서비스 소개", href: "/about" },
+      { label: "API 검색", href: "/api-search" },
+    ],
   },
   {
     title: "소식",
